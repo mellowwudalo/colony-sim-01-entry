@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hearthwood Hamlet — a colony sim</title>
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="hud-title">🌲 Hearthwood Hamlet</div>
+    <div class="hud-readout"><span id="hud-day">Day 1</span> · <span id="hud-season">春 Spring · Year 1</span></div>
+    <div class="hud-resources">
+      <span class="res" title="Wood — cut at the lumber camp">🪵 <b id="res-wood">30</b></span>
+      <span class="res" title="Stone — cut at the quarry">🪨 <b id="res-stone">12</b></span>
+      <span class="res" title="Food — grown on farms, eaten every day">🌾 <b id="res-food">60</b></span>
+      <span class="res" title="Firewood — keeps the hamlet warm in winter">🔥 <b id="res-firewood">10</b></span>
+      <span class="res" title="Colonists / beds">🧑 <b id="res-pop">8 / 8</b></span>
+    </div>
+    <div class="hud-controls">
+      <button id="btn-pause" title="Pause (Space)">⏸</button>
+      <button id="btn-speed1" title="Normal speed (1)">1×</button>
+      <button id="btn-speed3" title="Fast (2)">3×</button>
+      <button id="btn-nextday" title="Skip to tomorrow (N)">Next Day ⏭</button>
+      <button id="btn-build" title="Build menu (B)">🔨 Build</button>
+      <button id="btn-mute" title="Sound">Sound: on</button>
+      <button id="btn-restart" title="Restart the settlement">↺</button>
+      <span id="hud-speed">1×</span>
+    </div>
+  </header>
+  <div id="hud-today">Settle in, then put your people to work.</div>
+  <main id="main">
+    <div id="map-wrap">
+      <canvas id="map" width="1040" height="720"></canvas>
+      <div id="build-menu">
+        <div class="build-menu-head">Build <span class="build-menu-hint">— click a card, then a tile</span></div>
+        <div id="build-grid"></div>
+      </div>
+      <div id="map-hint"></div>
+      <div id="shot-tag"></div>
+      <div id="end-overlay">
+        <div class="end-card">
+          <h2 id="end-title"></h2>
+          <p id="end-text"></p>
+          <p id="end-score"></p>
+          <button onclick="location.reload()">Found a new hamlet ↺</button>
+        </div>
+      </div>
+    </div>
+    <aside id="side">
+      <section id="merchant"></section>
+      <section>
+        <h2>Colonists</h2>
+        <div id="roster"></div>
+      </section>
+      <section class="log-section">
+        <h2>Hamlet log</h2>
+        <ul id="log"></ul>
+      </section>
+      <section class="help">
+        <h2>How to play</h2>
+        <p>Each day your people walk to work, then eat at dusk. Farms sleep in winter and every colonist burns firewood to stay warm — stockpile before the snow. Houses bring travellers; no food and they leave.</p>
+        <p><b>Keys:</b> Space pause · 1 / 2 speed · N next day · B build menu · Esc cancel.</p>
+      </section>
+    </aside>
+  </main>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
